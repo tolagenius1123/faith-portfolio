@@ -25,7 +25,12 @@ const imageWithAlt = (name: string, title: string, description?: string) =>
     validation: required,
   })
 
-const shellBeautyField = { group: "highlight", hidden: !showShellBeauty }
+// Hidden fields can't be filled in, so they must not be required or Studio blocks publishing.
+const shellBeautyField = {
+  group: "highlight",
+  hidden: !showShellBeauty,
+  validation: showShellBeauty ? required : undefined,
+}
 
 export const SITE_CONTENT_ID = "siteContent"
 
@@ -83,23 +88,25 @@ export const siteContent = defineType({
       group: "about",
     }),
 
-    defineField({ name: "highlightLabel", title: "Section label", type: "string", ...shellBeautyField, validation: required }),
-    defineField({ name: "highlightTitle", title: "Heading", type: "string", ...shellBeautyField, validation: required }),
-    defineField({ name: "highlightIntro", title: "Intro", type: "text", rows: 3, ...shellBeautyField, validation: required }),
+    defineField({ name: "highlightLabel", title: "Section label", type: "string", ...shellBeautyField }),
+    defineField({ name: "highlightTitle", title: "Heading", type: "string", ...shellBeautyField }),
+    defineField({ name: "highlightIntro", title: "Intro", type: "text", rows: 3, ...shellBeautyField }),
     defineField({
       name: "highlightStats",
       title: "Highlights",
       type: "array",
       of: [defineArrayMember({ type: "fact" })],
       ...shellBeautyField,
+      validation: undefined,
     }),
-    defineField({ name: "highlightNote", title: "Small print", type: "text", rows: 2, ...shellBeautyField }),
+    defineField({ name: "highlightNote", title: "Small print", type: "text", rows: 2, ...shellBeautyField, validation: undefined }),
     { ...imageWithAlt("highlightImage", "Screenshot"), ...shellBeautyField },
     defineField({
       name: "highlightImageCaption",
       title: "Screenshot caption",
       type: "string",
       ...shellBeautyField,
+      validation: undefined,
     }),
 
     defineField({
