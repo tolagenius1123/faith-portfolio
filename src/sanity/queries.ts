@@ -15,7 +15,6 @@ const SITE_CONTENT_QUERY = defineQuery(`*[_id == "siteContent"][0] {
   "disciplines": coalesce(disciplines, []),
   aboutStatement,
   "aboutParagraphs": coalesce(aboutParagraphs, []),
-  "aboutPhoto": aboutPhoto ${imageFields},
   "aboutStats": coalesce(aboutStats[] { value, label, countUp }, []),
   highlightLabel,
   highlightTitle,
@@ -76,7 +75,6 @@ type RawSiteContent = {
   disciplines: string[]
   aboutStatement: string
   aboutParagraphs: string[]
-  aboutPhoto: SanityImage
   aboutStats: RawFact[]
   highlightLabel: string
   highlightTitle: string

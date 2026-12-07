@@ -1,5 +1,4 @@
 import { FadeIn } from "@/components/motion/fade-in"
-import { ParallaxImage } from "@/components/motion/parallax-image"
 import { ScrubText } from "@/components/motion/scrub-text"
 import { SectionLabel } from "@/components/section-header"
 import { StatList } from "@/components/stat-list"
@@ -15,27 +14,20 @@ export function About({ content }: { content: SiteContent }) {
         {content.aboutStatement}
       </ScrubText>
 
-      <div className="mt-24 grid gap-14 md:mt-36 md:grid-cols-12 md:gap-10">
-        <ParallaxImage
-          src={content.aboutPhoto.src}
-          alt={content.aboutPhoto.alt}
-          sizes="(min-width: 768px) 40vw, 100vw"
-          className="aspect-[3/4] rounded-[2rem] md:col-span-5"
-          imageClassName="object-top"
-        />
+      <div className="mt-20 grid gap-16 md:mt-28 md:grid-cols-12 md:gap-10">
+        <StatList stats={content.aboutStats} className="self-start md:sticky md:top-32 md:col-span-5" />
 
-        <div className="flex flex-col justify-between gap-16 md:col-span-6 md:col-start-7">
-          <FadeIn stagger className="flex flex-col gap-6 text-lg leading-relaxed text-muted-foreground">
-            {content.aboutParagraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            <Badge variant="secondary" className="h-auto px-4 py-2 text-sm whitespace-normal">
-              {content.education}
-            </Badge>
-          </FadeIn>
-
-          <StatList stats={content.aboutStats} />
-        </div>
+        <FadeIn
+          stagger
+          className="flex flex-col gap-6 text-lg leading-relaxed text-muted-foreground md:col-span-6 md:col-start-7"
+        >
+          {content.aboutParagraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <Badge variant="secondary" className="h-auto self-start px-4 py-2 text-sm whitespace-normal">
+            {content.education}
+          </Badge>
+        </FadeIn>
       </div>
     </section>
   )
