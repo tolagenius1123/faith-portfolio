@@ -1,7 +1,6 @@
 import { Marquee } from "@/components/motion/marquee"
-import { disciplines } from "@/lib/content"
 
-export function DisciplinesMarquee() {
+export function DisciplinesMarquee({ disciplines }: { disciplines: string[] }) {
   return (
     <Marquee className="bg-oxblood py-6 text-paper md:py-8">
       {disciplines.map((discipline) => (

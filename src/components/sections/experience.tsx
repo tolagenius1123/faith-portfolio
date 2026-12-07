@@ -8,12 +8,11 @@ import { Marquee } from "@/components/motion/marquee"
 import { RevealText } from "@/components/motion/reveal-text"
 import { SectionHeader, SectionLabel } from "@/components/section-header"
 import { Badge } from "@/components/ui/badge"
-import { certifications, education, experience } from "@/lib/content"
 import { gsap, useGSAP } from "@/lib/gsap"
+import type { ExperienceRole, SiteContent } from "@/sanity/queries"
+import { experienceGroups } from "@/sanity/constants"
 
-type Role = (typeof experience)[number]["roles"][number]
-
-function ExperienceRow({ role, onHover }: { role: Role; onHover: (logo: string | null) => void }) {
+function ExperienceRow({ role, onHover }: { role: ExperienceRole; onHover: (logo: string | null) => void }) {
   return (
     <li
       onPointerEnter={() => onHover(role.logo)}
@@ -39,7 +38,9 @@ function ExperienceRow({ role, onHover }: { role: Role; onHover: (logo: string |
   )
 }
 
-export function Experience() {
+type ExperienceProps = Pick<SiteContent, "education" | "certifications"> & { experience: ExperienceRole[] }
+
+export function Experience({ experience, education, certifications }: ExperienceProps) {
   const ref = useRef<HTMLElement>(null)
   const previewRef = useRef<HTMLDivElement>(null)
   const [activeLogo, setActiveLogo] = useState<string | null>(null)
@@ -62,6 +63,10 @@ export function Experience() {
     { scope: ref }
   )
 
+  const groups = experienceGroups
+    .map((group) => ({ group, roles: experience.filter((role) => role.group === group) }))
+    .filter(({ roles }) => roles.length > 0)
+
   const handleHover = (logo: string | null) => {
     if (logo) setActiveLogo(logo)
     gsap.to(previewRef.current, {
@@ -79,13 +84,13 @@ export function Experience() {
         <SectionHeader label="Experience" title="A record of dependable delivery." className="mb-20" />
 
         <div className="flex flex-col gap-16">
-          {experience.map((group) => (
+          {groups.map((group) => (
             <div key={group.group} className="flex flex-col gap-4">
               <p className="text-eyebrow px-2 text-oxblood md:px-6">{group.group}</p>
               <FadeIn stagger>
                 <ul className="flex flex-col gap-2">
                   {group.roles.map((role) => (
-                    <ExperienceRow key={role.company} role={role} onHover={handleHover} />
+                    <ExperienceRow key={role._id} role={role} onHover={handleHover} />
                   ))}
                 </ul>
               </FadeIn>

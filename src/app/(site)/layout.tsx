@@ -6,6 +6,8 @@ import { Grain } from "@/components/grain"
 import { Preloader } from "@/components/preloader"
 import { SiteProvider } from "@/components/providers/site-provider"
 import { SiteHeader } from "@/components/site-header"
+import { SanityLive } from "@/sanity/live"
+import { getSiteContent } from "@/sanity/queries"
 import "./globals.css"
 
 const fraunces = Fraunces({
@@ -20,13 +22,17 @@ const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
 })
 
-export const metadata: Metadata = {
-  title: "Okpe Faith Oloh | Market Research and Brand Strategy",
-  description:
-    "Okpe Faith Oloh is a market research and brand strategy professional based in Lagos, working across consumer research, audience insight and strategic communications in real estate and fashion.",
+export async function generateMetadata(): Promise<Metadata> {
+  const { metaDescription } = await getSiteContent()
+  return {
+    title: "Okpe Faith Oloh | Market Research and Brand Strategy",
+    description: metaDescription,
+  }
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function SiteLayout({ children }: LayoutProps<"/">) {
+  const { cv, location } = await getSiteContent()
+
   return (
     <html lang="en" className={`${fraunces.variable} ${instrumentSans.variable} antialiased`}>
       <body>
@@ -34,12 +40,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <style>{"[data-preloader]{display:none}"}</style>
         </noscript>
         <SiteProvider>
-          <Preloader />
-          <SiteHeader />
+          <Preloader location={location} />
+          <SiteHeader cv={cv} />
           {children}
           <Cursor />
           <Grain />
         </SiteProvider>
+        <SanityLive />
       </body>
     </html>
   )

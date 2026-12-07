@@ -9,10 +9,9 @@ import { cn } from "cn"
 import { SectionHeader } from "@/components/section-header"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { projects } from "@/lib/content"
 import { gsap, useGSAP } from "@/lib/gsap"
-
-type Project = (typeof projects)[number]
+import { projectSurface } from "@/lib/project-surface"
+import type { Project } from "@/sanity/queries"
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
@@ -24,15 +23,15 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         href={`/work/${project.slug}`}
         aria-label={`Read the ${project.title.replace(/\.$/, "")} case study`}
         data-cursor="Read case"
-        className={cn("relative block aspect-[4/5] w-full overflow-hidden rounded-[2rem] lg:aspect-auto lg:h-full lg:w-[55%]", project.surface)}
+        className={cn("relative block aspect-[4/5] w-full overflow-hidden rounded-[2rem] lg:aspect-auto lg:h-full lg:w-[55%]", projectSurface[project.surface])}
       >
         <Image
           data-project-image
           src={project.image}
-          alt={project.title}
+          alt={project.imageAlt ?? project.title}
           fill
           sizes="(min-width: 1024px) 38vw, 100vw"
-          className={cn("scale-[1.15]", project.imageFit === "contain" ? "object-contain p-10" : "object-cover")}
+          className="scale-[1.15] object-contain p-10"
         />
       </Link>
 
@@ -55,7 +54,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <Badge variant="secondary" className="h-8 px-4 text-sm">
             {project.role}
           </Badge>
-          {"link" in project && (
+          {project.link && (
             <Button
               variant="link"
               nativeButton={false}
@@ -72,7 +71,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   )
 }
 
-export function Work() {
+export function Work({ projects }: { projects: Project[] }) {
   const ref = useRef<HTMLElement>(null)
   const counterRef = useRef<HTMLSpanElement>(null)
 
@@ -136,7 +135,7 @@ export function Work() {
         </div>
 
         {projects.map((project, index) => (
-          <ProjectCard key={project.title} project={project} index={index} />
+          <ProjectCard key={project.slug} project={project} index={index} />
         ))}
       </div>
 

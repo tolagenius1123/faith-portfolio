@@ -7,7 +7,7 @@ import { gsap, useGSAP } from "@/lib/gsap"
 
 const nameWords = ["Okpe", "Faith", "Oloh"]
 
-export function Preloader() {
+export function Preloader({ location }: { location: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const counterRef = useRef<HTMLSpanElement>(null)
   const { completeIntro } = useSite()
@@ -50,7 +50,7 @@ export function Preloader() {
     >
       <div className="text-eyebrow flex justify-between opacity-70">
         <span>Portfolio</span>
-        <span>Lagos, Nigeria</span>
+        <span>{location}</span>
       </div>
 
       <p className="font-display flex flex-wrap gap-x-[0.25em] text-[clamp(3rem,9vw,9rem)]">
