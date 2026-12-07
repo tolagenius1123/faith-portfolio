@@ -75,7 +75,6 @@ export const siteContent = defineType({
       of: [defineArrayMember({ type: "text", rows: 4 })],
       group: "about",
     }),
-    { ...imageWithAlt("aboutPhoto", "Photo"), group: "about" },
     defineField({
       name: "aboutStats",
       title: "Highlights",

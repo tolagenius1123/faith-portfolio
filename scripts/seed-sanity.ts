@@ -242,7 +242,6 @@ async function siteContentDocument() {
       "At Twentiies, I researched the Kigali fashion market and developed culturally relevant brand communications, contributing to engagement with 406 distinct clients in one year and conceptualising the Kwibuka 32 commemorative initiative.",
       "I hold a Bachelor of Arts in Theatre and Media Studies from the University of Calabar, where I developed a sharp understanding of audiences and of how people respond to information.",
     ]),
-    aboutPhoto: await image("/images/faith-full.jpg", "Faith standing in a black dress"),
     aboutStats: withKeys([
       fact("152", "Survey respondents in Lagos housing research"),
       fact("406", "Distinct clients engaged at Twentiies in one year"),
