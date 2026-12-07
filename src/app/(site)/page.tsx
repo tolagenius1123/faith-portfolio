@@ -6,6 +6,7 @@ import { Expertise } from "@/components/sections/expertise"
 import { Hero } from "@/components/sections/hero"
 import { ShellBeauty } from "@/components/sections/shell-beauty"
 import { Work } from "@/components/sections/work"
+import { showShellBeauty } from "@/sanity/constants"
 import { getExperience, getProjects, getSiteContent } from "@/sanity/queries"
 
 export default async function Home() {
@@ -17,7 +18,7 @@ export default async function Home() {
       <DisciplinesMarquee disciplines={content.disciplines} />
       <About content={content} />
       <Work projects={projects} />
-      <ShellBeauty content={content} />
+      {showShellBeauty && <ShellBeauty content={content} />}
       <Expertise expertise={content.expertise} />
       <Experience experience={experience} education={content.education} certifications={content.certifications} />
       <Contact content={content} />
