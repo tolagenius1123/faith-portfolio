@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Okpe Faith Oloh portfolio
 
-## Getting Started
+Next.js site whose content (hero, about, projects, Shell Beauty highlights, skills, experience, education, certifications, contact details and CV) lives in [Sanity](https://www.sanity.io). The site's code only holds layout, animation and section headings.
 
-First, run the development server:
+## Editing content
+
+Open `/studio` on the live site (or http://localhost:3000/studio locally) and sign in.
+
+- **Site content**: hero, about, Shell Beauty, skills, education, contact and CV, split into tabs.
+- **Projects** and **Experience**: drag items to reorder them on the site.
+
+Press **Publish** and the change appears on the site within a few seconds.
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run seed` re-creates every document from `scripts/seed-sanity.ts` and the files in `public/`. It overwrites edits made in the Studio, so only run it on an empty dataset.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | No (defaults to `kwediq9j`) | Sanity project |
+| `NEXT_PUBLIC_SANITY_DATASET` | No (defaults to `production`) | Sanity dataset |
+| `SANITY_REVALIDATE_SECRET` | Yes, in production | Verifies the revalidation webhook |
 
-## Learn More
+## How updates go live
 
-To learn more about Next.js, take a look at the following resources:
+1. `<SanityLive />` listens to Sanity's Live Content API and refreshes the cached pages while someone has the site open.
+2. A Sanity webhook calls `/api/revalidate` on every publish, so the next visitor sees the change even if nobody had the site open.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## One-time Sanity setup for production
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+In [sanity.io/manage](https://www.sanity.io/manage), project `faith-portfolio`:
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **API > CORS origins**: add the production URL (for example `https://your-domain.com`) with **Allow credentials** on, so the Studio and live updates work there.
+2. **API > Webhooks > Create webhook**:
+   - URL: `https://your-domain.com/api/revalidate`
+   - Dataset: `production`
+   - Trigger on: Create, Update, Delete
+   - Filter: `_type in ["siteContent", "project", "experience"]`
+   - Secret: a long random string, also set as `SANITY_REVALIDATE_SECRET` in the hosting provider
+3. **Members > Invite members**: invite Faith with the **Editor** role.

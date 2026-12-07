@@ -10,9 +10,8 @@ import { SectionLabel } from "@/components/section-header"
 import { StatList } from "@/components/stat-list"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { projects } from "@/lib/content"
-
-type Project = (typeof projects)[number]
+import { projectSurface } from "@/lib/project-surface"
+import type { Project } from "@/sanity/queries"
 
 const formatIndex = (index: number) => String(index + 1).padStart(2, "0")
 
@@ -46,7 +45,7 @@ export function CaseStudy({ project, index, nextProject }: CaseStudyProps) {
               <Badge variant="secondary" className="h-8 px-4 text-sm">
                 {project.role}
               </Badge>
-              {"link" in project && (
+              {project.link && (
                 <Button
                   variant="link"
                   nativeButton={false}
@@ -71,9 +70,9 @@ export function CaseStudy({ project, index, nextProject }: CaseStudyProps) {
           intro
           priority
           src={project.image}
-          alt={`${project.title} project visual`}
+          alt={project.imageAlt ?? `${project.title} project visual`}
           sizes="(min-width: 768px) 90vw, 100vw"
-          className={cn("aspect-[4/3] rounded-[2rem] md:aspect-[16/10]", project.surface)}
+          className={cn("aspect-[4/3] rounded-[2rem] md:aspect-[16/10]", projectSurface[project.surface])}
           imageClassName="object-contain p-4 md:p-16"
           depth={6}
         />

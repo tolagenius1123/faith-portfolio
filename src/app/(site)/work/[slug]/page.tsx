@@ -3,19 +3,21 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { CaseStudy } from "@/components/case-study"
-import { projects } from "@/lib/content"
+import { getProjects } from "@/sanity/queries"
 
 type CaseStudyParams = PageProps<"/work/[slug]">["params"]
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const projects = await getProjects()
   return projects.map((project) => ({ slug: project.slug }))
 }
 
 async function findProject(params: CaseStudyParams) {
   const { slug } = await params
+  const projects = await getProjects()
   const index = projects.findIndex((project) => project.slug === slug)
   if (index === -1) notFound()
-  return { index, project: projects[index] }
+  return { index, project: projects[index], nextProject: projects[(index + 1) % projects.length] }
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
@@ -27,9 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 }
 
 async function CaseStudyContent({ params }: { params: CaseStudyParams }) {
-  const { index, project } = await findProject(params)
-  const nextProject = projects[(index + 1) % projects.length]
-
+  const { index, project, nextProject } = await findProject(params)
   return <CaseStudy project={project} index={index} nextProject={nextProject} />
 }
 

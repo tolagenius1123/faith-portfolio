@@ -7,8 +7,8 @@ import { FadeIn } from "@/components/motion/fade-in"
 import { ParallaxImage } from "@/components/motion/parallax-image"
 import { RevealText } from "@/components/motion/reveal-text"
 import { Badge } from "@/components/ui/badge"
-import { hero } from "@/lib/content"
 import { gsap, useGSAP } from "@/lib/gsap"
+import type { SiteContent } from "@/sanity/queries"
 
 const nameLines = [
   { word: "Okpe", className: "" },
@@ -16,7 +16,7 @@ const nameLines = [
   { word: "Oloh", className: "pl-[3vw]" },
 ]
 
-export function Hero() {
+export function Hero({ content }: { content: SiteContent }) {
   const ref = useRef<HTMLElement>(null)
 
   useGSAP(
@@ -33,7 +33,7 @@ export function Hero() {
   return (
     <section id="top" ref={ref} className="relative overflow-hidden px-5 pt-28 pb-10 md:px-10 md:pt-32">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <FadeIn intro>
+        <FadeIn intro className={content.openToWork ? undefined : "invisible"}>
           <Badge className="h-8 gap-2.5 px-4 text-xs tracking-[0.18em] uppercase">
             <span className="relative flex size-2">
               <span className="animate-pulse-ring absolute inset-0 rounded-full bg-paper" />
@@ -43,7 +43,7 @@ export function Hero() {
           </Badge>
         </FadeIn>
         <FadeIn intro delay={0.1} className="text-eyebrow text-muted-foreground">
-          {hero.focus}
+          {content.heroFocus}
         </FadeIn>
       </div>
 
@@ -70,8 +70,8 @@ export function Hero() {
           <ParallaxImage
             intro
             priority
-            src="/images/faith-headshot.jpg"
-            alt="Portrait of Okpe Faith Oloh"
+            src={content.headshot.src}
+            alt={content.headshot.alt}
             sizes="(min-width: 768px) 26vw, 72vw"
             className="aspect-[4/5] rounded-t-full"
             imageClassName="object-top"
@@ -81,12 +81,12 @@ export function Hero() {
 
       <div className="mt-14 flex flex-col gap-10 md:mt-20 md:flex-row md:items-end md:justify-between">
         <RevealText intro delay={0.4} className="max-w-xl text-xl leading-snug md:text-2xl">
-          {hero.tagline}
+          {content.heroTagline}
         </RevealText>
 
         <FadeIn intro stagger delay={0.6} className="flex flex-col gap-1 text-sm">
           <p className="text-eyebrow mb-2 text-muted-foreground">Open to roles in</p>
-          {hero.openTo.map((role) => (
+          {content.openTo.map((role) => (
             <p key={role}>{role}</p>
           ))}
         </FadeIn>

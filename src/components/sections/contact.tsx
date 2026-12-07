@@ -11,17 +11,19 @@ import { useSite } from "@/components/providers/site-provider"
 import { RollLink } from "@/components/roll-link"
 import { SectionLabel } from "@/components/section-header"
 import { Button } from "@/components/ui/button"
-import { contact } from "@/lib/content"
 import { gsap, SplitText, useGSAP } from "@/lib/gsap"
+import type { SiteContent } from "@/sanity/queries"
 
-const contactLinks = [
-  { label: "Email", value: contact.email, href: `mailto:${contact.email}`, Icon: MailIcon },
-  { label: "Phone", value: contact.phone, href: contact.phoneHref, Icon: PhoneIcon },
-  { label: "LinkedIn", value: "okpe-faith", href: contact.linkedin, Icon: LinkedinIcon },
-  { label: "CV", value: "Download PDF", href: contact.cv, Icon: FileDownIcon },
+const linkedinHandle = (url: string) => new URL(url).pathname.split("/").filter(Boolean).pop() ?? url
+
+const contactLinksFor = ({ email, phone, linkedin, cv }: SiteContent) => [
+  { label: "Email", value: email, href: `mailto:${email}`, Icon: MailIcon },
+  { label: "Phone", value: phone, href: `tel:${phone.replaceAll(/[^\d+]/g, "")}`, Icon: PhoneIcon },
+  { label: "LinkedIn", value: linkedinHandle(linkedin), href: linkedin, Icon: LinkedinIcon },
+  { label: "CV", value: "Download PDF", href: cv, Icon: FileDownIcon },
 ]
 
-export function Contact() {
+export function Contact({ content }: { content: SiteContent }) {
   const ref = useRef<HTMLElement>(null)
   const { scrollTo } = useSite()
 
@@ -57,7 +59,7 @@ export function Contact() {
             <Button
               data-cursor="Say hi"
               nativeButton={false}
-              render={<a href={`mailto:${contact.email}`} />}
+              render={<a href={`mailto:${content.email}`} />}
               className="size-40 flex-col gap-2 rounded-full bg-paper text-base text-oxblood hover:bg-blush md:size-48"
             >
               <ArrowUpRightIcon className="size-6!" />
@@ -67,12 +69,11 @@ export function Contact() {
         </div>
 
         <p className="mt-12 max-w-lg text-lg leading-relaxed text-paper/75">
-          I welcome conversations about roles and projects in market research, consumer insights and brand
-          strategy.
+          {content.contactIntro}
         </p>
 
         <ul className="mt-20 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {contactLinks.map(({ label, value, href, Icon }) => (
+          {contactLinksFor(content).map(({ label, value, href, Icon }) => (
             <li key={label} className="flex flex-col gap-4">
               <span className="text-eyebrow opacity-60">{label}</span>
               <RollLink

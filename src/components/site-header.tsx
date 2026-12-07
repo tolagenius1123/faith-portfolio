@@ -8,10 +8,10 @@ import { useSite } from "@/components/providers/site-provider"
 import { RollLink } from "@/components/roll-link"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { contact, navLinks } from "@/lib/content"
+import { navLinks } from "@/lib/content"
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap"
 
-export function SiteHeader() {
+export function SiteHeader({ cv }: { cv: string }) {
   const ref = useRef<HTMLElement>(null)
   const { introDone } = useSite()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -54,7 +54,7 @@ export function SiteHeader() {
 
         <Button
           nativeButton={false}
-          render={<a href={contact.cv} target="_blank" rel="noreferrer" />}
+          render={<a href={cv} target="_blank" rel="noreferrer" />}
           className="hidden h-10 rounded-full px-5 md:inline-flex"
         >
           Download CV
