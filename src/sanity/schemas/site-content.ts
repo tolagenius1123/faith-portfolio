@@ -1,6 +1,8 @@
 import { HouseIcon } from "lucide-react"
 import { defineArrayMember, defineField, defineType } from "sanity"
 
+import { showShellBeauty } from "../constants"
+
 const required = <Rule extends { required: () => Rule }>(rule: Rule) => rule.required()
 
 const stringList = (name: string, title: string, description?: string) =>
@@ -23,6 +25,8 @@ const imageWithAlt = (name: string, title: string, description?: string) =>
     validation: required,
   })
 
+const shellBeautyField = { group: "highlight", hidden: !showShellBeauty }
+
 export const SITE_CONTENT_ID = "siteContent"
 
 export const siteContent = defineType({
@@ -33,7 +37,7 @@ export const siteContent = defineType({
   groups: [
     { name: "hero", title: "Hero", default: true },
     { name: "about", title: "About" },
-    { name: "highlight", title: "Shell Beauty" },
+    { name: "highlight", title: "Shell Beauty", hidden: !showShellBeauty },
     { name: "expertise", title: "Skills" },
     { name: "education", title: "Education" },
     { name: "contact", title: "Contact" },
@@ -80,23 +84,23 @@ export const siteContent = defineType({
       group: "about",
     }),
 
-    defineField({ name: "highlightLabel", title: "Section label", type: "string", group: "highlight", validation: required }),
-    defineField({ name: "highlightTitle", title: "Heading", type: "string", group: "highlight", validation: required }),
-    defineField({ name: "highlightIntro", title: "Intro", type: "text", rows: 3, group: "highlight", validation: required }),
+    defineField({ name: "highlightLabel", title: "Section label", type: "string", ...shellBeautyField, validation: required }),
+    defineField({ name: "highlightTitle", title: "Heading", type: "string", ...shellBeautyField, validation: required }),
+    defineField({ name: "highlightIntro", title: "Intro", type: "text", rows: 3, ...shellBeautyField, validation: required }),
     defineField({
       name: "highlightStats",
       title: "Highlights",
       type: "array",
       of: [defineArrayMember({ type: "fact" })],
-      group: "highlight",
+      ...shellBeautyField,
     }),
-    defineField({ name: "highlightNote", title: "Small print", type: "text", rows: 2, group: "highlight" }),
-    { ...imageWithAlt("highlightImage", "Screenshot"), group: "highlight" },
+    defineField({ name: "highlightNote", title: "Small print", type: "text", rows: 2, ...shellBeautyField }),
+    { ...imageWithAlt("highlightImage", "Screenshot"), ...shellBeautyField },
     defineField({
       name: "highlightImageCaption",
       title: "Screenshot caption",
       type: "string",
-      group: "highlight",
+      ...shellBeautyField,
     }),
 
     defineField({
