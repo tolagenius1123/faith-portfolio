@@ -15,7 +15,7 @@ export function About({ content }: { content: SiteContent }) {
       </ScrubText>
 
       <div className="mt-20 grid gap-16 md:mt-28 md:grid-cols-12 md:gap-10">
-        <StatList stats={content.aboutStats} className="self-start md:sticky md:top-32 md:col-span-5" />
+        <StatList stats={content.aboutStats} className="order-last self-start md:order-none md:sticky md:top-32 md:col-span-5" />
 
         <FadeIn
           stagger
