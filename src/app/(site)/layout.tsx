@@ -6,6 +6,7 @@ import { Grain } from "@/components/grain"
 import { Preloader } from "@/components/preloader"
 import { SiteProvider } from "@/components/providers/site-provider"
 import { SiteHeader } from "@/components/site-header"
+import { refreshSanityContent } from "@/sanity/actions"
 import { SanityLive } from "@/sanity/live"
 import { getSiteContent } from "@/sanity/queries"
 import "./globals.css"
@@ -46,7 +47,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
           <Cursor />
           <Grain />
         </SiteProvider>
-        <SanityLive />
+        <SanityLive action={refreshSanityContent} />
       </body>
     </html>
   )

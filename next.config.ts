@@ -4,6 +4,9 @@ import { sanity } from "next-sanity/live/cache-life"
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
   cacheLife: {
     default: sanity,
   },
