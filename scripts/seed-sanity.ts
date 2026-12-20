@@ -2,6 +2,8 @@ import { createReadStream } from "node:fs"
 import path from "node:path"
 import { getCliClient } from "sanity/cli"
 
+import { defaultMetaTitle } from "../src/sanity/constants"
+
 const client = getCliClient({ apiVersion: "2025-02-19" })
 
 const uploadCache = new Map<string, string>()
@@ -307,6 +309,7 @@ async function siteContentDocument() {
     location: "Lagos, Nigeria",
     contactIntro:
       "I welcome conversations about roles and projects in market research, consumer insights and brand strategy.",
+    metaTitle: defaultMetaTitle,
     metaDescription:
       "Okpe Faith Oloh is a market research and brand strategy professional based in Lagos, working across consumer research, audience insight and strategic communications in real estate and fashion.",
   }

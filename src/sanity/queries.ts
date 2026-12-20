@@ -2,7 +2,7 @@ import { defineQuery } from "next-sanity"
 
 import type { Fact, Stat } from "@/lib/content"
 import { SANITY_CACHE_TAG, sanityFetch } from "@/sanity/live"
-import type { experienceGroups } from "@/sanity/constants"
+import { defaultMetaTitle, type experienceGroups } from "@/sanity/constants"
 
 const imageFields = `{ "src": asset->url, alt }`
 
@@ -32,6 +32,7 @@ const SITE_CONTENT_QUERY = defineQuery(`*[_id == "siteContent"][0] {
   "cv": cv.asset->url,
   location,
   contactIntro,
+  metaTitle,
   metaDescription
 }`)
 
@@ -92,10 +93,12 @@ type RawSiteContent = {
   cv: string
   location: string
   contactIntro: string
+  metaTitle: string | null
   metaDescription: string
 }
 
-export type SiteContent = Omit<RawSiteContent, "aboutStats" | "highlightStats"> & {
+export type SiteContent = Omit<RawSiteContent, "aboutStats" | "highlightStats" | "metaTitle"> & {
+  metaTitle: string
   aboutStats: (Stat | Fact)[]
   highlightStats: (Stat | Fact)[]
 }
@@ -154,6 +157,7 @@ export async function getSiteContent(): Promise<SiteContent> {
   const content = data as RawSiteContent
   return {
     ...content,
+    metaTitle: content.metaTitle?.trim() || defaultMetaTitle,
     aboutStats: content.aboutStats.map(toStat),
     highlightStats: content.highlightStats.map(toStat),
   }
