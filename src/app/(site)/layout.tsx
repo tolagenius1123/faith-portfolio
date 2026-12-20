@@ -24,9 +24,9 @@ const instrumentSans = Instrument_Sans({
 })
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { metaDescription } = await getSiteContent()
+  const { metaTitle, metaDescription } = await getSiteContent()
   return {
-    title: "Okpe Faith Oloh | Market Research and Brand Strategy",
+    title: metaTitle,
     description: metaDescription,
   }
 }

@@ -1,7 +1,7 @@
 import { HouseIcon } from "lucide-react"
 import { defineArrayMember, defineField, defineType } from "sanity"
 
-import { showShellBeauty } from "../constants"
+import { defaultMetaTitle, showShellBeauty } from "../constants"
 
 const required = <Rule extends { required: () => Rule }>(rule: Rule) => rule.required()
 
@@ -163,6 +163,15 @@ export const siteContent = defineType({
       validation: required,
     }),
 
+    defineField({
+      name: "metaTitle",
+      title: "Site title",
+      type: "string",
+      description: `Shown in the browser tab and as the headline in Google results. If left blank, the site uses "${defaultMetaTitle}".`,
+      placeholder: defaultMetaTitle,
+      initialValue: defaultMetaTitle,
+      group: "seo",
+    }),
     defineField({
       name: "metaDescription",
       title: "Site description",
